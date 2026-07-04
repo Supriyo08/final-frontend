@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@import url("https://fonts.googleapis.com/css2?family=Spectral+SC&family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --brand-violet: #7c3aed;
+  --brand-violet-dark: #4c1d95;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased;
+}
+
+input, select, textarea {
+  @apply bg-transparent border-slate-300 dark:border-slate-700 focus:ring-violet-500 focus:border-violet-500;
+}
+
+.outlet-border {
+  @apply border-4 border-slate-200 dark:border-slate-800 rounded-xl;
+}
+
+#nav a.active {
+  @apply bg-violet-700 text-white rounded-md;
+}
+
+.scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+.scroll-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@theme {
+  --font-spectral: "Spectral SC", serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --animate-slide: slide 0.2s ease-in-out 1;
+  --animate-fadeIn: fadeIn 1s ease-in-out 1;
+  --animate-fadeInFast: fadeIn 0.5s ease-out 1;
+  --animate-circle: circle 5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes slide {
+    0% { transform: translateY(-30px); opacity: 0.1; }
+    70% { transform: translateY(10px); }
+    100% { transform: translateY(0px); opacity: 1; }
+  }
+  @keyframes circle {
+    50% { transform: scale(0.99); opacity: 0.9; }
+  }
+  @keyframes fadeIn {
+    0% { opacity: 0.1; }
+    100% { opacity: 1; }
+  }
+}

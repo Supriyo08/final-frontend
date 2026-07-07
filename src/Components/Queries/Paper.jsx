@@ -52,7 +52,7 @@ const Paper = () => {
           {paperList.map((paper) => (
             <Link
               key={paper._id}
-              to={`/dash/paper/${paper.paper}`}
+              to={`/dash/paper/${paper._id}`}
               className="group bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-violet-300 dark:hover:border-violet-700 transition-all duration-300"
             >
               <div className="w-12 h-12 bg-violet-100 dark:bg-violet-900/30 rounded-xl flex items-center justify-center text-violet-600 dark:text-violet-400 mb-6 group-hover:scale-110 transition-transform">

@@ -1,29 +1,33 @@
 import { NavLink } from "react-router-dom";
 import { useContext } from "react";
 import UserContext from "../../Hooks/UserContext";
-import { 
-  FaHome, 
-  FaBook, 
-  FaClipboardCheck, 
-  FaChartLine, 
-  FaCalendarAlt, 
-  FaUserShield, 
+import {
+  FaHome,
+  FaBook,
+  FaClipboardCheck,
+  FaChartLine,
+  FaCalendarAlt,
+  FaUserShield,
   FaPlusCircle,
-  FaUserPlus
+  FaUserPlus,
+  FaRobot,
+  FaFileAlt
 } from "react-icons/fa";
 
 const Nav = () => {
   const { user } = useContext(UserContext);
+  const role = (user?.role || "").toLowerCase();
 
   const navLinks = [
     { to: "/dash", icon: <FaHome />, label: "Dashboard" },
     { to: "/dash/paper", icon: <FaBook />, label: "Papers/Subjects" },
+    { to: "/dash/assistant", icon: <FaRobot />, label: "AI Assistant" },
     { to: "/dash/attendance", icon: <FaClipboardCheck />, label: "Attendance" },
     { to: "/dash/internal", icon: <FaChartLine />, label: "Internal Marks" },
     { to: "/dash/time_schedule", icon: <FaCalendarAlt />, label: "Schedule" },
   ];
 
-  if (user?.role === "hod") {
+  if (role === "hod") {
     navLinks.push(
       { to: "/dash/approve_staff", icon: <FaUserShield />, label: "Staff Approvals" },
       { to: "/dash/add_paper", icon: <FaPlusCircle />, label: "Add Paper" }
@@ -31,7 +35,10 @@ const Nav = () => {
   }
 
   if (user?.userType === "student") {
-    navLinks.push({ to: "/dash/join_paper", icon: <FaUserPlus />, label: "Join Paper" });
+    navLinks.push(
+      { to: "/dash/performance", icon: <FaFileAlt />, label: "My Performance" },
+      { to: "/dash/join_paper", icon: <FaUserPlus />, label: "Join Paper" }
+    );
   }
 
   return (

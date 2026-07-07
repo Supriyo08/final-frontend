@@ -4,12 +4,11 @@ import UserContext from "../../Hooks/UserContext";
 import { FaGraduationCap, FaSignOutAlt, FaUserCircle } from "react-icons/fa";
 
 const Header = () => {
-  const { user, setUser } = useContext(UserContext);
+  const { user, logout: doLogout } = useContext(UserContext);
   const navigate = useNavigate();
 
-  const logout = () => {
-    setUser(null);
-    localStorage.removeItem("userDetails");
+  const logout = async () => {
+    await doLogout();
     navigate("/");
   };
 

@@ -8,7 +8,7 @@ import { toast } from "react-toastify";
 
 const Login = () => {
   const navigate = useNavigate();
-  const { user, setUser } = useContext(UserContext);
+  const { user, login } = useContext(UserContext);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [userType, setUserType] = useState(""); // 'staff' or 'student'
@@ -32,62 +32,22 @@ const Login = () => {
 
     setIsLoading(true);
     setMessage("");
-
-    // --- Hardcoded Mock Login Logic ---
-    let mockUser = null;
-    if (userType === "staff") {
-      if (username === "Delphine" && password === "Delphine123") {
-        mockUser = {
-          _id: "mock_staff_1",
-          name: "Delphine",
-          username: "Delphine",
-          role: "teacher",
-          department: "Computer Science",
-        };
-      } else if (username === "Moriah" && password === "Moriah123") {
-        mockUser = {
-          _id: "mock_staff_2",
-          name: "Moriah",
-          username: "Moriah",
-          role: "hod",
-          department: "Information Technology",
-        };
-      }
-    } else if (userType === "student") {
-      if (username === "Bret" && password === "Bret") {
-        mockUser = {
-          _id: "mock_student_1",
-          name: "Bret",
-          username: "Bret",
-          department: "Computer Science",
-        };
-      }
-    }
-
-    if (mockUser) {
-      setTimeout(() => {
-        setUser({ ...mockUser, userType });
-        toast.success(`Welcome back, ${mockUser.name}!`);
-        setIsLoading(false);
-      }, 800);
-      return;
-    }
-    // ----------------------------------
-
     slowLoadingIndicator();
+
     try {
+      // Hit the real backend: returns { accessToken, user }.
       const response = await axios.post(`/auth/login/${userType}`, {
         username,
         password,
       });
-      setUser({ ...response.data, userType });
-      toast.success("Login successful!");
+      const loggedIn = login(response.data);
+      toast.success(`Welcome back, ${loggedIn.name}!`);
     } catch (err) {
       console.error(err);
       const errorMessage =
         err.response?.data?.message ||
-        err.response?.data ||
-        "Login failed. Use the provided demo credentials.";
+        (typeof err.response?.data === "string" ? err.response.data : null) ||
+        "Login failed. Check your credentials and that the API is running.";
       toast.error(errorMessage);
     } finally {
       setIsLoading(false);

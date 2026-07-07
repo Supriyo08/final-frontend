@@ -24,14 +24,11 @@ import RegisterLayout from "./Components/Layouts/RegisterLayout";
 
 // queries
 import Paper from "./Components/Queries/Paper";
-import Notes from "./Components/Queries/Notes";
-import StudentsList from "./Components/Queries/StudentsList";
 import Profile from "./Components/Queries/Profile";
 
 // forms
 import StaffForm from "./Components/Forms/StaffForm";
 import StudentForm from "./Components/Forms/StudentForm";
-import NotesForm from "./Components/Forms/NotesForm";
 import TimeScheduleForm from "./Components/Forms/TimeScheduleForm";
 import Login from "./Components/Forms/Login";
 
@@ -39,6 +36,9 @@ import Login from "./Components/Forms/Login";
 const StaffApproval = lazy(() => import("./Components/Queries/StaffApproval"));
 const PaperForm = lazy(() => import("./Components/Forms/PaperForm"));
 const JoinPaper = lazy(() => import("./Components/Forms/JoinPaper"));
+const PaperHub = lazy(() => import("./Components/Learn/PaperHub"));
+const Assistant = lazy(() => import("./Components/AI/Assistant"));
+const Performance = lazy(() => import("./Components/Reports/Performance"));
 
 function App() {
   const router = createBrowserRouter(
@@ -56,10 +56,38 @@ function App() {
         >
           <Route index element={<Dash />} />
           <Route path="paper" element={<Paper />} />
-          <Route path="paper/:paper" element={<Notes />} />
-          <Route path="paper/:paper/add" element={<NotesForm />} />
-          <Route path="paper/:paper/:note/edit" element={<NotesForm />} />
-          <Route path="paper/:paper/students" element={<StudentsList />} />
+          <Route
+            path="paper/:paperId"
+            element={
+              <Suspense fallback={<Loading />}>
+                <PaperHub />
+              </Suspense>
+            }
+          />
+          <Route
+            path="assistant"
+            element={
+              <Suspense fallback={<Loading />}>
+                <Assistant />
+              </Suspense>
+            }
+          />
+          <Route
+            path="performance"
+            element={
+              <Suspense fallback={<Loading />}>
+                <Performance />
+              </Suspense>
+            }
+          />
+          <Route
+            path="performance/:studentId"
+            element={
+              <Suspense fallback={<Loading />}>
+                <Performance />
+              </Suspense>
+            }
+          />
           <Route path="attendance" element={<AttendanceLayout />} />
           <Route path="internal" element={<InternalLayout />} />
           <Route path="time_schedule" element={<TimeScheduleForm />} />

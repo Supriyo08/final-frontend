@@ -1,50 +1,73 @@
-# NexusLearn - College Data Management System
+# NexusLearn — LMS Frontend
 
-A React + Vite application for managing college data including students, staff, attendance, papers, and notes.
+A React + Vite frontend for **NexusLearn**, a Learning Management System. Talks to the [NexusLearn API](../kollege_api) (Express + MongoDB).
 
-## Demo Credentials
-
-### Staff
-| Username | Password | Role | Department |
-|----------|----------|------|------------|
-| Delphine | Delphine123 | Teacher | Computer Science |
-| Moriah | Moriah123 | HOD | Information Technology |
-
-### Student
-| Username | Password | Department |
-|----------|----------|------------|
-| Bret | Bret | Computer Science |
-
-## Tech Stack
-- React 19 + Vite
-- React Router v7
-- Tailwind CSS v4
-- Axios for API calls
-- React Toastify for notifications
-
-## Getting Started
+## Getting started
 
 ```bash
 npm install
-npm run dev
+
+# point at the API (defaults to http://localhost:3500)
+cp .env.example .env
+
+npm run dev   # http://localhost:5173
 ```
 
-## Project Structure
+Make sure the API is running and seeded (`npm run seed` in `../kollege_api`).
+
+> **Note (this machine):** the global `node` (Homebrew v25.8.0) is currently broken.
+> Use the working keg: `export PATH="/opt/homebrew/Cellar/node@22/22.23.1/bin:$PATH"` (or `brew reinstall node`).
+
+## Demo logins (from the API seed)
+
+| Role    | Username  | Password     |
+| ------- | --------- | ------------ |
+| HOD     | `hod`     | `hod123`     |
+| Teacher | `teacher` | `teacher123` |
+| Student | `student` | `student123` |
+
+## Config
+
+- `VITE_API_URL` (in `.env`) — base URL of the API. Defaults to `http://localhost:3500`.
+
+## Auth
+
+Real JWT auth against the API. The access token is attached to every request and
+auto-refreshed via the httpOnly refresh cookie (see `src/config/api/axios.js` and
+`src/config/api/token.js`). Login/register hit the live backend.
+
+## Tech stack
+
+- React 19 + Vite, React Router v7, Tailwind CSS v4
+- Axios (with auth + refresh interceptors), React Toastify
+
+## Features
+
+- Staff/student login + registration (real API, JWT + refresh)
+- **Paper hub** (`/dash/paper/:paperId`) with tabs:
+  - Notes (+ AI summaries & flashcards)
+  - Assignments & submissions (+ AI-drafted feedback for teachers)
+  - Quizzes with auto-grading (+ AI quiz generation for teachers)
+  - Course content & lessons with progress tracking
+  - Announcements
+  - Threaded discussions
+  - AI Tutor (answers grounded in the paper's notes)
+- **AI Assistant** page (`/dash/assistant`) — global study chatbot
+- Attendance, internal marks, schedule, staff approvals (original domain)
+- Responsive dark/light mode
+
+## Project structure
+
 ```
 src/
 ├── Components/
-│   ├── Forms/       # Login, registration, and data forms
-│   ├── Layouts/     # Layout components (Nav, Header, Dash, etc.)
-│   └── Queries/     # Data fetching components
-├── Hooks/           # React context providers
-├── config/          # API configuration
-└── main.jsx         # Entry point
+│   ├── AI/          # Global AI Assistant page
+│   ├── Learn/       # Paper hub + feature tabs (notes, assignments, quizzes, ...)
+│   ├── Forms/       # Login, registration, data forms
+│   ├── Layouts/     # Nav, Header, Dash, layouts
+│   └── Queries/     # Data-fetching components
+├── Hooks/           # UserContext (auth state)
+├── config/api/      # axios instance, token store
+└── main.jsx
 ```
-
-## Features
-- Staff and student authentication
-- Attendance tracking
-- Paper/exam management
-- Notes sharing
-- Staff approval workflow
-- Responsive dark/light mode
+# final-frontend
